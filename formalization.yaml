@@ -1,0 +1,128 @@
+version: "v0.4"
+project:
+  name: "Polynomial cooling for swarm gradient dynamics on compact manifolds"
+  description: >-
+    A probability density evolves by the Wasserstein gradient flow of the sum of an integral
+    penalty and the expected value of a cost scaled by the inverse temperature beta. For the
+    power penalty of Bolte, Miclo and Villeneuve joined to a quadratic above density one, with
+    exponent 0 < m < 1, the dissipation is at least 2 lambda times
+    (m / (2 (1+B)))^(1/(1-m)) times the excess penalized cost. Here lambda is a Poincare
+    constant and B bounds the oscillation of beta times the cost. The power is optimal in
+    general. For regular continuum solutions on compact manifolds with full support and a
+    positive Poincare constant, the mean cost converges to the minimum for inverse temperature
+    k (1+t)^alpha, with k > 0 and 0 < alpha <= 1-m.
+  authors: ["Vaios Laschos"]
+  responsible_maintainers: ["Vaios Laschos"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC, math.AP]
+  msc2020: ["49Q22", "90C26", "35K55"]
+sources:
+  - title: "Polynomial cooling for swarm gradient dynamics on compact manifolds"
+    authors: ["Vaios Laschos"]
+    type: paper
+    relationship: formalizes
+    id: "https://doi.org/10.5281/zenodo.25872015"
+    author_endorsement: participated
+    license: CC-BY-4.0
+    location: "Version 1.0, Theorems 1 and 2 and the convergence assertion of Proposition 3"
+    note: >-
+      The manuscript and the formalization are part of the same project. The statements
+      formalize the regular cases specified in the paper and in the fidelity notes below.
+  - title: "Swarm gradient dynamics for global optimization: the density case"
+    authors: ["Jérôme Bolte", "Laurent Miclo", "Stéphane Villeneuve"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2204.01306v1"
+    location: "Abstract, equations (16), (19), (20), (28) and (29) and Section 3.3"
+    note: >-
+      Source of the joined penalty, the dynamics and the question of extending the
+      functional inequality beyond the circle. The published paper appeared under the
+      subtitle 'the mean-field limit case', DOI 10.1007/s10107-023-01988-8.
+  - title: "Swarm dynamics for global optimisation on finite sets"
+    authors: ["Nhat-Thang Le", "Laurent Miclo"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2404.09572v1"
+    location: "Introduction, pages 2 and 3"
+    note: "The introduction describes the compact manifold question. The finite state results are separate."
+status:
+  scope: >-
+    Four targets cover the regular dissipation bounds, the sharpness example and convergence
+    for regular solutions. The challenge supplies definitions and leaves four proofs open.
+    The solution imports the proved library. The counts apply to the solution and its dependencies.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "SwarmCooling.general_inequality"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "SwarmCooling.power_inequality"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "SwarmCooling.power_optimal"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: "SwarmCooling.polynomial_cooling"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Claude, Codex]
+      tool_setup: "Lean 4.35.0 and Mathlib v4.35.0"
+  notes: >-
+    Claude developed the Lean formalization under the author's direction. Codex checked
+    the target statements against the paper, rebuilt the library, compared the definitions
+    and theorem types and checked the axiom dependencies.
+fidelity:
+  divergences: >-
+    The paper treats Lipschitz costs and weak pressure gradients. The formalized bounds use
+    continuously differentiable costs and strictly positive continuously differentiable
+    probability densities. The measure is a Borel probability measure. The Poincare bound
+    is a hypothesis, with a nonnegative constant in the static bounds and a positive one for
+    cooling. B is any bound for the pairwise differences of beta times the cost. The general
+    result takes the two scalar threshold equations as hypotheses. The sharpness example
+    requires a nontrivial manifold and full support. Cooling assumes full support, a minimizer
+    and a regular solution with a weak equation tested against continuously differentiable
+    functions, from which the energy identity is derived. There is no existence claim for this
+    evolution. The quantitative rate, Remark 4, Proposition 5 and the extension to weak pressure
+    gradients are outside the formalization.
+review:
+  status: agent-reviewed
+  reviewers: ["Codex"]
+  notes: >-
+    Codex compared the formal and mathematical statements and checked the four local targets
+    using Lean. Codex also participated in the paper. No independent human review is claimed.
+alignment:
+  namespace: SwarmCooling
+  statements:
+    - source: "Theorem 1, lower bound for regular densities"
+      lean: "SwarmCooling.power_inequality"
+      module: Solution
+      library_declaration: "SwarmAnnealing.power_inequality"
+      status: proved
+    - source: "Theorem 1, sharpness"
+      lean: "SwarmCooling.power_optimal"
+      module: Solution
+      library_declaration: "SwarmAnnealing.power_optimal"
+      status: proved
+    - source: "Theorem 2, regular case"
+      lean: "SwarmCooling.general_inequality"
+      module: Solution
+      library_declaration: "SwarmAnnealing.general_inequality"
+      status: proved
+    - source: "Proposition 3, convergence for regular solutions"
+      lean: "SwarmCooling.polynomial_cooling"
+      module: Solution
+      library_declaration: "SwarmAnnealing.polynomial_cooling"
+      status: proved

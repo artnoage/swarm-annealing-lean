@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SwarmCooling.general_inequality",
+    "SwarmCooling.power_inequality",
+    "SwarmCooling.power_optimal",
+    "SwarmCooling.polynomial_cooling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
